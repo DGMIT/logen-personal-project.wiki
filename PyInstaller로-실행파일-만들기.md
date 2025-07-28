@@ -80,7 +80,7 @@ open dist/smarttaskmanager.app    # GUI 앱으로 실행
 </blockquote>
 <hr>
 <h2>6. 공유할 땐 압축해서 보내기</h2>
-<p>실행파일은 다음과 같이 공유했습니다:</p>
+<p>실행파일은 다음과 같이 공유해야 한다고 합니다.</p>
 <ul>
 <li>
 <p><code inline="">dist/</code> 안의 실행파일만 <code inline="">.zip</code>으로 압축</p>
@@ -90,7 +90,7 @@ open dist/smarttaskmanager.app    # GUI 앱으로 실행
 </li>
 </ul>
 <blockquote>
-<p>특히 macOS의 <code inline="">.app</code> 파일은 압축하지 않고 보내면 <strong>“손상된 앱”으로 인식</strong>되는 경우가 있어 반드시 <code inline="">.zip</code> 압축 후 전달했습니다.</p>
+<p>특히 macOS의 <code inline="">.app</code> 파일은 압축하지 않고 보내면 <strong>“손상된 앱”으로 인식</strong>되는 경우가 있어 반드시 <code inline="">.zip</code> 압축 후 전달하는게 좋다고합니다.</p>
 </blockquote>
 <hr>
 <h2>7. <code inline="">.gitignore</code>에 추가한 이유</h2>
