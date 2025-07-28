@@ -125,6 +125,73 @@ build/
 </li>
 </ul>
 
+물론입니다! 아이콘 설정 방법을 앞에 추가하고, 그 뒤에 Pillow 트러블슈팅 내용을 이어 붙인 최종 벨로그용 글을 아래와 같이 구성해드렸습니다:
+
+---
+
+## PyInstaller 아이콘 설정 및 Pillow 관련 빌드 오류 해결 후기
+
+### 아이콘 설정 방법
+
+PyInstaller로 실행 파일을 만들 때, 앱 아이콘을 설정하려면 `--icon` 옵션을 사용합니다.
+
+예시:
+
+```bash
+pyinstaller --noconfirm --noconsole --onefile --name smarttaskmanager --icon=./app_image.png main.py
+```
+
+주의할 점:
+
+* macOS는 `.icns` 포맷의 아이콘만 지원합니다.
+* `.png` 이미지를 그대로 넣으면 자동 변환을 시도하지만, 이 기능을 사용하려면 `Pillow` 패키지가 설치되어 있어야 합니다.
+
+---
+# 추가
+
+## PyInstaller 빌드 오류: Pillow가 없어서 아이콘 처리 실패한 문제 해결 후기
+
+### 상황
+
+FastAPI + PyQt 프로젝트를 PyInstaller로 `.app` 또는 `.exe`로 패키징하려고 했는데, 아래와 같은 오류가 발생했다:
+
+```
+ModuleNotFoundError: No module named 'PIL'
+...
+ValueError: Received icon image './app_image.png' which exists but is not in the correct format.
+...
+If Pillow is installed, automatic conversion will be attempted. Please install Pillow or convert your 'png' file to one of ('icns',) and try again.
+```
+
+### 원인
+
+* PyInstaller가 `.png` 아이콘을 macOS 앱 아이콘으로 변환하려면 `Pillow`(PIL 패키지)가 필요함
+* 하지만 가상환경에 Pillow가 설치되어 있지 않아, 변환에 실패하면서 빌드도 실패함
+
+### 해결 방법
+
+1. 가상환경에서 Pillow 설치:
+
+```bash
+pip install Pillow
+```
+
+2. 다시 빌드 시도:
+
+```bash
+pyinstaller --noconfirm --noconsole --onefile --name smarttaskmanager --icon=./app_image.png main.py
+```
+
+### 결과
+
+* Pillow 설치 후 아이콘 자동 변환이 성공적으로 진행되었고, 빌드도 문제없이 완료됨
+
+### 참고
+
+* macOS에서는 아이콘 포맷이 `.icns`만 지원되기 때문에, Pillow 없이 `.png`를 사용하면 에러 발생 가능
+* 아이콘을 직접 `.icns`로 변환해도 되지만, Pillow 설치가 훨씬 간단하고 빠른 해결 방법임
+
+
 ### 참조
 - https://coding-kindergarten.tistory.com/84
 - https://jiwift.tistory.com/entry/PyInstaller-%ED%8C%8C%EC%9D%B4%EC%8D%ACPython-%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-exe-%EC%8B%A4%ED%96%89-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B0%A9%EB%B2%95
