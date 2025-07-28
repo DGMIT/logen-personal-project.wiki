@@ -125,3 +125,7 @@ build/
 <p><strong>Mac/Windows/Linux 환경마다 실행파일 구조와 실행 방식이 다름</strong>을 체감했다는 점</p>
 </li>
 </ul>
+
+### 참조
+- https://coding-kindergarten.tistory.com/84
+- https://jiwift.tistory.com/entry/PyInstaller-%ED%8C%8C%EC%9D%B4%EC%8D%ACPython-%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-exe-%EC%8B%A4%ED%96%89-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B0%A9%EB%B2%95
