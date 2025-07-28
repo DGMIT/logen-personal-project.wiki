@@ -1,89 +1,39 @@
-안녕하세요 ! logen입니다. 이번 온보딩으로 진행하는 투두 프로젝트를 소개합니다. 저는 평소 할일을 등록해두고 관리를 하는데요 그래서 이번 기회에 할일 관리 서비스를 진행해 보았습니다.
+안녕하세요, logen입니다!
+이번 온보딩 프로젝트에서는 **할일 관리 앱**을 직접 기획하고, 디자인하고, 개발까지 진행해보았습니다.
 
-## 📋 프로젝트 기획서
+저는 평소에도 할 일을 메모하고 정리하는 습관이 있었는데요, 기존 앱들은 너무 복잡하거나 직관적이지 않아서 아쉬웠던 경험이 많았습니다. 그래서 이번 기회에 **내가 직접 쓰고 싶은 할일 관리 앱**을 만들어보기로 결심했습니다.
 
-### 1. 프로젝트명
+## 🔍 기획 배경
 
-**Smart Task Manager**
+> "단순한 목록 나열이 아니라, 내가 진짜 쓰고 싶은 도구를 만들자."
 
-: 개인과 팀의 업무 효율성을 높이기 위한 데스크톱 기반 태스크 관리 애플리케이션
+요즘 할일이 점점 많아지고 복잡해지는데, 단순한 Todo 리스트로는 우선순위를 놓치거나 중요한 일을 까먹기 일쑤입니다.
+그래서 이런 기능이 꼭 필요하다고 생각했습니다:
 
----
+* **카테고리 분류**
+* **우선순위 정렬**
+* **검색 및 필터링**
+* **통계 시각화**
 
-### 2. 프로젝트 개요
+그리고 기술적으로도 새로운 도전을 해보고 싶었어요.
 
-- **목표**: 직관적인 UI와 강력한 API 백엔드를 갖춘 스마트 태스크 관리 앱 구현
-- **대상 사용자**: 개발자 및 소규모 팀
-
----
-
-### 3. 주요 기능
-
-### 3.1 사용자 인증
-
-- 회원가입, 로그인, 로그아웃
-- bcrypt 비밀번호 해싱, JWT 기반 인증 토큰 관리
-
-### 3.2 할일 관리 (CRUD)
-
-- 생성: 제목, 설명, 카테고리, 우선순위, 마감일 입력
-- 조회: 할일 목록, 상세정보
-- 수정: 항목 수정, 완료 상태 토글
-- 삭제: 할일 삭제
-
-### 3.3 분류 및 우선순위
-
-- 4가지 카테고리: 업무, 개인, 학습, 기타
-- 3단계 우선순위: 높음(🔴), 보통(🟠), 낮음(🟢)
-- 자동 정렬: 우선순위기준
-
-### 3.4 검색 및 필터링
-
-- 제목 기반 실시간 검색
-- 카테고리 및 완료 상태별 필터링 기능
-
-### 3.5 통계 및 대시보드
-
-- 전체/카테고리별 완료율 및 개수 표시
-- 프로그래스 바로 시각화
+* **백엔드를 처음부터 구성해보기 (FastAPI + MariaDB)**
+* **PyQt6로 데스크톱 앱 제작**
+* **AI를 페어 개발자처럼 적극 활용**
 
 ---
 
-### 4. 기술 스택
+## 💡 주요 기능 요약
 
-| 구분 | 사용 기술 (버전) | 주요 역할 / 특징 |
-| --- | --- | --- |
-| 프론트 | PyQt6 (v6.9.1) | 크로스-플랫폼 데스크톱 GUI 프레임워크 |
-| API | FastAPI (v0.104.1) | 비동기 지원, 타이핑 기반의 현대적 Python 웹 프레임워크 |
-| 자동화 | Playwright (v1.42.0) | 브라우저 자동화, E2E 테스트 및 크롤링 도구 |
-| 컨테이너화 | Docker | 애플리케이션 컨테이너 빌드, 배포, 실행 환경 |
-| 데이터베이스 | MariaDB | 메인 관계형 데이터베이스 관리 시스템 |
+| 기능          | 설명                                    |
+| ----------- | ------------------------------------- |
+| 사용자 인증      | 회원가입, 로그인, 로그아웃, 탈퇴 기능 (bcrypt + JWT) |
+| 할일 CRUD     | 생성, 조회, 수정, 삭제, 완료 상태 토글              |
+| 카테고리 & 우선순위 | 업무/개인/학습/기타, 높음/보통/낮음 정렬              |
+| 검색/필터       | 제목 검색, 카테고리 필터, 완료 여부 필터              |
+| 통계 시각화      | 전체/카테고리별 완료율 그래프 표시                   |
 
-
-## 5. 디렉토리 구조
-
----
-
-```
-├── README.md
-│
-├── backend/                         # FastAPI 백엔드
-│   ├── main.py                     # 🚀 FastAPI 앱 시작점
-│   ├── config.py                   # 환경설정 및 상수 관리
-│   ├── docker-compose.yml          # Docker로 DB 실행용
-│   ├── init_db.sql                 # DB 초기화 SQL 스크립트
-│   ├── mysql_connection.py         # MariaDB 연결 코드
-│   ├── requirements.txt            # 필요한 라이브러리 목록
-│   ├── schemas.py                  # Pydantic 데이터 모델
-│   └── utils.py                    # 유틸리티 함수 모음
-│
-├── frontend/                       # PyQt6 데스크톱 앱
-│   ├── main.py                     # 🎯 앱 시작점
-│   ├── api_client.py               # 백엔드와 통신하는 코드
-│   └── requirements.txt            # PyQt6 등 필요한 것들
-```
-
-## 6. 주요 화면 구성안
+### 📸 주요 화면 미리보기
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/8fca244c-88f9-4986-ab1d-21b93c275e70" width="400" alt="로그인" />
@@ -93,133 +43,135 @@
   <img src="https://github.com/user-attachments/assets/90ec6578-4da8-493d-b5cb-c4aaf6651d89" width="400" alt="통계화면" />
 </p>
 
-## 7. 기능별 사용자 흐름도
-<img width="400" alt="스크린샷 2025-07-10 오후 4 47 03" src="https://github.com/user-attachments/assets/96e82eeb-f0f0-423c-815e-f1e977f6392d" />
+---
 
-## 8. Api 명세 초안
-- [상세 명세 링크](https://confused-dietician-c17.notion.site/API-2257caa087bd80b1949de14394631552?source=copy_link)
-### 인증 관련
+## 🛠 기술 스택 및 구조
 
-```
-POST   /api/register      # 회원가입
-POST   /api/login         # 로그인
-POST   /api/logout        # 로그아웃
-POST   /api/withdraw      # 회원탈퇴
-GET    /api/me            # 내 정보 보기
-```
+| 파트  | 기술         | 역할               |
+| --- | ---------- | ---------------- |
+| 프론트 | PyQt6      | 데스크톱 UI          |
+| 백엔드 | FastAPI    | REST API, JWT 인증 |
+| DB  | MariaDB    | 관계형 데이터 저장소      |
+| 자동화 | Playwright | E2E 테스트          |
+| 배포  | Docker     | MariaDB 컨테이너     |
 
-### 할일 관리
+### 디렉토리 구조
 
 ```
-GET    /api/todos               # 할일 목록 조회
-POST   /api/todos               # 새 할일 생성
-GET    /api/todos/{id}          # 특정 할일 조회
-PUT    /api/todos/{id}          # 할일 수정
-DELETE /api/todos/{id}          # 할일 삭제
-PATCH  /api/todos/{id}/toggle   # 완료 상태 토글
+├── backend/
+│   ├── main.py, config.py, ...
+├── frontend/
+│   ├── main.py, api_client.py
 ```
 
-## 9. ERD 및 SQL query
-### ERD
-<img width="799" height="248" alt="스크린샷 2025-07-12 오후 7 54 44" src="https://github.com/user-attachments/assets/5a346f4e-a56b-4d2a-a541-7fd5c280fa5b" />
+---
 
-### SQL query + Index
-user
-```
-CREATE DATABASE IF NOT EXISTS todo_app;
-USE todo_app;
+## ⚙️ 백엔드 구현 요약
 
-CREATE TABLE IF NOT EXISTS user (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL
-);
+* FastAPI + JWT 인증 구조를 처음부터 구성
+* bcrypt를 통한 안전한 비밀번호 저장
+* Pydantic으로 입력 데이터 유효성 검사
+* RESTful API로 CRUD 구성
+* Postman으로 API 테스트
+* ERD 설계 (1\:N 유저-할일), 외래키 + 인덱스 튜닝
 
-CREATE TABLE IF NOT EXISTS todo (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(100) NOT NULL,
-    description TEXT,
-    done TINYINT(1) DEFAULT 0,
-    category ENUM('업무', '개인', '학습', '기타') DEFAULT '기타',
-    priority ENUM('낮음', '보통', '높음') DEFAULT '보통',
-    duedate DATE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    user_id INT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+```sql
+CREATE TABLE todo (
+  ...
+  user_id INT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
 );
 ```
 
-index
-```
-CREATE INDEX IF NOT EXISTS idx_todo_user_id ON todo(user_id);
-CREATE INDEX IF NOT EXISTS idx_todo_duedate ON todo(duedate);
-CREATE INDEX IF NOT EXISTS idx_todo_done ON todo(done);
-CREATE INDEX IF NOT EXISTS idx_todo_user_priority ON todo(user_id, priority);
-```
+> 사용자가 회원 탈퇴 시 관련 할일들도 자동 삭제되도록 `ON DELETE CASCADE` 설정
 
+---
 
-# 10. 사용 방법
-## 백엔드
-### 1. 환경 변수 설정
+## ✨ 프론트엔드 구현 요약
 
-프로젝트 백엔드 루트 디렉터리에 `.env` 파일을 생성하고 다음 내용을 작성하세요.
-
-```env
-DB_HOST=127.0.0.1
-DB_USER=root
-DB_PASSWORD=1234
-DB_NAME=todo_app
-# openssl rand -hex 32 를 통해 발급함
-JWT_SECRET_KEY=ca13a31abde015a62ab84172712a3e2fc8d6a830a4dca45e0e70bbbcdff7f91d
-JWT_ALGORITHM = "HS256"
-JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 30
-```
-
-* `DB_PASSWORD`는 MariaDB 루트 비밀번호와 동일하게 설정해야 합니다.
-
-### 2. MariaDB 컨테이너 실행 및 초기화
-
-* Docker Desktop이 실행 중인지 확인하세요.
-* 아래 명령어로 기존 컨테이너와 데이터 볼륨을 삭제해 초기 상태로 만듭니다.
+* PyQt6의 위젯들을 사용해 전체 앱 구성
+* 로그인/회원가입 → 할일 화면 전환 처리
+* API 호출은 `api_client.py`에서 모듈화
+* 프로그래스 바로 완료율 시각화
+* PyInstaller로 윈도우/맥 전용 실행파일 생성
 
 ```bash
-docker-compose down -v
+pyinstaller --noconfirm --noconsole --onefile --name smarttaskmanager main.py
 ```
 
-* 아래 명령어로 컨테이너를 다시 실행합니다. 이때 `init_db.sql` 파일이 자동으로 실행되어 데이터베이스와 테이블이 생성됩니다.
+> 배포된 실행파일은 백엔드 실행 후 동작하도록 설계
 
-```bash
-docker-compose up -d
+---
+
+## 💥 에러 처리 전략
+
+* 예상 가능한 오류는 `400~499` 범위로 응답
+* 예외 처리 미비한 경우에는 `500` 처리
+* FastAPI의 HTTPException을 활용해 일관된 메시지 제공
+* 예:
+
+```python
+if not valid:
+    raise HTTPException(status_code=400, detail="유효하지 않은 이메일입니다.")
 ```
 
-### 3. 가상환경 생성 및 라이브러리 설치
-- backend root에서 python3 -m venv .venv를 실행하여 가상환경을 설치합니다.
-- source .venv/bin/activate 를 입력하여 가상환경을 활성화 시킵니다.
-- pip install -r requirements.txt 를 입력하여 라이브러리를 설치합니다.
-### 3. FastAPI 서버 실행
+---
 
-* 아래 명령어로 FastAPI 서버를 실행합니다.
+## 🤖 AI 도구 적극 활용기
 
-```bash
-uvicorn main:app --reload
-```
+이번 프로젝트에서 AI는 **멘토**, **동료**, **직원** 역할을 모두 해줬습니다.
 
-### 4. 주의 사항
+### 🔵 멘토처럼
 
-* DB 비밀번호, 데이터베이스명 등 환경변수가 `.env` 파일과 `docker-compose.yml`의 환경 변수 설정이 일치하는지 확인하세요.
-* 기존에 데이터가 있으면 `docker-compose down -v`로 데이터 볼륨을 삭제 후 재실행해야 초기화 스크립트가 실행됩니다.
+* 기술 개념 학습 (JWT, Pydantic 등)
+* 코딩 원리 설명
+* 코드 리뷰 및 수정 조언
 
-## 프론트엔드
-### 1. 프론트엔드 파일로 이동합니다.
-```
-cd frontend
-```
-### 2. 가상환경 생성 및 라이브러리 설치
-- frontend root에서 python3 -m venv .venv를 실행하여 가상환경을 설치합니다.
-- source .venv/bin/activate 를 입력하여 가상환경을 활성화 시킵니다.
-- pip install -r requirements.txt 를 입력하여 라이브러리를 설치합니다.
-### 3. 프론트엔드 파일을 실행시킵니다.
-```
-python main.py
-```
+### 🟢 동료처럼
+
+* 프롬프트 기반 코드 설계
+* 에러 디버깅
+* 기능 브레인스토밍
+
+### 🟠 직원처럼
+
+* 반복적 CRUD 템플릿 생성
+* 문서 자동화
+* 변수명 정리 등 보조 작업
+
+---
+
+## 🧭 AI를 활용한 개발 프로세스
+
+| 단계      | 활용 방식               |
+| ------- | ------------------- |
+| 요구사항 정의 | 명확한 프롬프트로 기능 명세     |
+| 설계/코딩   | PyQt GUI 설계와 API 설계 |
+| 이미지 입력  | 스크린샷 첨부로 정확한 피드백 유도 |
+| 반복 개선   | 작은 단위로 테스트 & 수정     |
+
+---
+
+## ✅ 프로젝트를 통해 얻은 것
+
+1. **백엔드 실력 향상**: 처음부터 DB 설계 → API 구현 → 에러처리까지 전 과정 경험
+2. **AI와의 협업 루틴 정립**: 무작정 의존이 아니라 스스로 설계하고 검증하는 루틴 체득
+3. **몰입형 개발 방식(Vibe Coding)**: UI부터 빠르게 완성 → 백엔드 붙이기 전략 효과적
+
+---
+
+## 🔜 아쉬운 점 & 향후 개선 방향
+
+* PyQt6에 아직 익숙치 않아 복잡한 UI 구현이 제한적
+* 프롬프트 작성 역량 향상이 필요
+* AI 출력의 신뢰도 개선 필요 (검증 습관 필수)
+* MCP 활용 미흡 → 다음 프로젝트에서는 적극 시도 예정
+
+---
+
+## 마치며
+
+이 프로젝트는 단순한 앱 제작을 넘어, **기획 -> 디자인 → 개발 → 발표까지의 전 과정을 실습한 성장 경험**이었습니다.
+혼자 개발했지만, AI 도구들의 도움을 받아 마치 팀처럼 작업할 수 있었고, 그 과정에서 백엔드와 전체 시스템에 대한 이해도도 깊어졌습니다.
+
+앞으로도 이 루틴을 더욱 갈고닦아 꾸준히 성장하려고합니다. 제 글을 읽고 도움이 되셨으면 좋겠습니다. 긴 글 읽어주셔서 감사합니다!
